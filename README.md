@@ -8,7 +8,7 @@
 
 ```bash
 node save-updated.js   # יוצר את series-updated.json
-node check.js          # הבדיקה האוטומטית, בסוף: Passed: 15 / 15
+node check.js         
 ```
 
 ## הקבצים
