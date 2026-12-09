@@ -22,3 +22,29 @@ export const getCreatorsFrom = (series, country) =>
 
 // sort() changes the array it is called on, so we sort a copy.
 export const sortByStartYear = series => [...series].sort((a, b) => a.startYear - b.startYear);
+
+// Part C: updates without changing the original
+// Every function returns a new series array. Only the objects on the path to
+// the change are copied; series we did not touch stay the same objects.
+
+export const renameSeries = (series, id, newTitle) =>
+  series.map(show => (show.id === id ? { ...show, title: newTitle } : show));
+
+export const addSeason = (series, showId, season) =>
+  series.map(show =>
+    show.id === showId ? { ...show, seasons: [...show.seasons, season] } : show
+  );
+
+export const addEpisode = (series, showId, seasonNumber, episode) =>
+  series.map(show =>
+    show.id === showId
+      ? {
+          ...show,
+          seasons: show.seasons.map(season =>
+            season.number === seasonNumber
+              ? { ...season, episodes: [...season.episodes, episode] }
+              : season
+          ),
+        }
+      : show
+  );
